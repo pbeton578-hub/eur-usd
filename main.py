@@ -65,6 +65,9 @@ def handle_md(msg, snapshot):
         if snapshot:
             book["bids"].clear(); book["asks"].clear()
         for i, e in enumerate(entries):
+            if e.get("action") == "2":  # cTrader: delete ma tylko ID, bez 269
+                book["bids"].pop(e.get("id"), None); book["asks"].pop(e.get("id"), None)
+                continue
             if e.get("type") not in ("0", "1"): continue
             eid = e.get("id") or f"{e['type']}-{e.get('price')}-{i}"
             _apply(e["type"], e.get("action", "0"), e.get("price", 0.0), e.get("size", 0.0), eid)
